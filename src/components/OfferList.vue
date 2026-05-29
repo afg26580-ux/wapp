@@ -85,7 +85,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(offer, index) in offers" :key="offer.id">
+          <tr v-for="(offer, index) in offers" :key="offer.id" @click="selectedOffer = offer" style="cursor: pointer;">
             <td class="cell-date">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
             <td class="cell-sender">{{ offer.sender || '—' }}</td>
             <td class="cell-date">{{ offer.date || '—' }}</td>
@@ -94,6 +94,35 @@
           </tr>
         </tbody>
       </table>
+
+      <!-- Right Slide Panel -->
+      <div v-if="selectedOffer" class="detail-overlay" @click="selectedOffer = null"></div>
+      <div v-if="selectedOffer" class="detail-panel">
+        <button class="detail-close" @click="selectedOffer = null">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+        <div class="detail-content">
+          <h3 class="detail-title">تفاصيل الرسالة</h3>
+          <div class="detail-item">
+            <span class="detail-label">المرسل</span>
+            <div class="detail-value">{{ selectedOffer.sender || '—' }}</div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">التاريخ</span>
+            <div class="detail-value">{{ selectedOffer.date || '—' }}</div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">الوقت</span>
+            <div class="detail-value">{{ selectedOffer.time || '—' }}</div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">الرسالة</span>
+            <div class="detail-value detail-message">{{ selectedOffer.message }}</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- PAGER -->
@@ -140,6 +169,7 @@ const totalCount = ref(0);
 const saleCount = ref(0);
 const rentCount = ref(0);
 const wantedCount = ref(0);
+const selectedOffer = ref(null);
 
 // Keywords for categorization
 const SALE_KEYWORDS = ['للبيع', 'بيع', 'sale', 'للبيع'];
